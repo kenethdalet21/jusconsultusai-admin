@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Database - JusConsultus Admin</title>
+  <link rel="stylesheet" href="css/admin-styles.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div class="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+          </svg>
+        </div>
+        <span class="sidebar-title">JusConsultus</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="users.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          Users
+        </a>
+        <a href="payments.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+          </svg>
+          Payments
+        </a>
+        <a href="legal-database.html" class="nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Legal Database
+        </a>
+        <a href="site-content.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+          </svg>
+          Site Content
+        </a>
+        <a href="settings.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="handleAdminLogout()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+        <div class="header-right">
+          <button class="theme-toggle" onclick="toggleAdminTheme()">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+          <div class="admin-avatar">
+            <div class="avatar">A</div>
+            <div class="admin-info">
+              <div class="admin-name">Administrator</div>
+              <div class="admin-role">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <div class="space-y-6">
+          <!-- Page Header -->
+          <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h1>Legal Database Management</h1>
+              <p class="text-gray-600 mt-1">Manage laws, jurisprudence, and legal documents</p>
+            </div>
+            <button class="btn btn-primary" onclick="openUploadModal()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              Upload Document
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-4" id="docStatsGrid">
+            <!-- Stats will be populated by JavaScript -->
+          </div>
+
+          <!-- Filters and Table Card -->
+          <div class="card">
+            <div class="flex gap-4 mb-6" style="flex-wrap: wrap;">
+              <div class="input-icon-wrapper" style="flex: 1; min-width: 200px;">
+                <div class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                </div>
+                <input type="text" id="searchInput" class="input-field" placeholder="Search documents..." oninput="filterDocuments()">
+              </div>
+              <select id="categoryFilter" class="select-field" onchange="filterDocuments()">
+                <option value="">All Categories</option>
+                <option value="laws">Laws</option>
+                <option value="jurisprudence">Jurisprudence</option>
+                <option value="executive">Executive Issuances</option>
+                <option value="treaties">Treaties</option>
+              </select>
+              <select id="statusFilter" class="select-field" onchange="filterDocuments()">
+                <option value="">All Status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+
+            <!-- Documents Table -->
+            <div class="table-wrapper">
+              <table id="documentsTable">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Category</th>
+                    <th>Date Added</th>
+                    <th>Status</th>
+                    <th>Size</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2>Upload Legal Document</h2>
+        <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadForm" onsubmit="handleUpload(event)">
+          <div class="form-group">
+            <label class="form-label">Document Title *</label>
+            <input type="text" id="docTitle" class="input-field" placeholder="Enter document title" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Document ID *</label>
+            <input type="text" id="docId" class="input-field" placeholder="e.g., RA11232, AM-19-10-20-SC" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="docCategory" class="select-field" required>
+              <option value="">Select category</option>
+              <option value="laws">Laws (Republic Acts, Batas Pambansa)</option>
+              <option value="jurisprudence">Jurisprudence (Supreme Court Decisions)</option>
+              <option value="executive">Executive Issuances</option>
+              <option value="treaties">International Treaties</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Date *</label>
+            <input type="date" id="docDate" class="input-field" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="docDescription" class="input-field" rows="3" placeholder="Enter document description"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Upload File</label>
+            <div class="upload-area" id="uploadArea">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="48" height="48" style="color: var(--text-secondary); margin: 0 auto 1rem;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <p style="color: var(--text-secondary);">Drag and drop files here or click to browse</p>
+              <p class="text-xs" style="color: var(--text-secondary); margin-top: 0.5rem;">Supported formats: PDF, DOC, DOCX (max 10MB)</p>
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx" style="display: none;" onchange="handleFileSelect(event)">
+            </div>
+            <div id="selectedFile" style="display: none; margin-top: 1rem;"></div>
+          </div>
+          
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeUploadModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Upload Document</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script>
+    // Check authentication
+    checkAdminAuth();
+
+    let allDocuments = [];
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDocStats();
+      loadDocuments();
+      setupUploadArea();
+    });
+
+    function loadDocStats() {
+      const docs = getDocuments();
+      const published = docs.filter(d => d.status === 'published').length;
+      const draft = docs.filter(d => d.status === 'draft').length;
+      const archived = docs.filter(d => d.status === 'archived').length;
+      const totalSize = docs.reduce((sum, d) => sum + (d.size || 0), 0);
+
+      document.getElementById('docStatsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-card-content">
+            <div>
+              <p class="stat-label">Total Documents</p>
+              <p class="stat-value">${docs.length}</p>
+            </div>
+            <div class="stat-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-card-content">
+            <div>
+              <p class="stat-label">Published</p>
+              <p class="stat-value">${published}</p>
+            </div>
+            <div class="stat-icon green">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-card-content">
+            <div>
+              <p class="stat-label">Drafts</p>
+              <p class="stat-value">${draft}</p>
+            </div>
+            <div class="stat-icon yellow">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-card-content">
+            <div>
+              <p class="stat-label">Total Size</p>
+              <p class="stat-value">${formatFileSize(totalSize)}</p>
+            </div>
+            <div class="stat-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadDocuments() {
+      allDocuments = getDocuments();
+      renderDocuments(allDocuments);
+    }
+
+    function filterDocuments() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      
+      let filtered = allDocuments.filter(doc => {
+        const matchesSearch = doc.title.toLowerCase().includes(search) || 
+                             doc.id.toLowerCase().includes(search);
+        const matchesCategory = !category || doc.category === category;
+        const matchesStatus = !status || doc.status === status;
+        return matchesSearch && matchesCategory && matchesStatus;
+      });
+      
+      renderDocuments(filtered);
+    }
+
+    function renderDocuments(documents) {
+      const tbody = document.querySelector('#documentsTable tbody');
+      
+      if (documents.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center" style="padding: 3rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="48" height="48" style="color: var(--text-secondary); margin: 0 auto 1rem;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <p style="color: var(--text-secondary);">No documents found</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tbody.innerHTML = documents.map(doc => `
+        <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <div class="doc-icon ${doc.category}">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-medium">${doc.title}</div>
+                <div class="text-xs text-gray-500">${doc.id}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-gray">${getCategoryLabel(doc.category)}</span></td>
+          <td>${formatDate(doc.dateAdded)}</td>
+          <td>
+            <select class="status-select ${doc.status}" onchange="handleStatusChange('${doc.id}', this.value)">
+              <option value="published" ${doc.status === 'published' ? 'selected' : ''}>Published</option>
+              <option value="draft" ${doc.status === 'draft' ? 'selected' : ''}>Draft</option>
+              <option value="archived" ${doc.status === 'archived' ? 'selected' : ''}>Archived</option>
+            </select>
+          </td>
+          <td>${formatFileSize(doc.size)}</td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn btn-icon" onclick="viewDocument('${doc.id}')" title="View">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+              <button class="btn btn-icon" onclick="downloadDocument('${doc.id}')" title="Download">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+              </button>
+              <button class="btn btn-icon btn-danger" onclick="deleteDocument('${doc.id}')" title="Delete">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        laws: 'Laws',
+        jurisprudence: 'Jurisprudence',
+        executive: 'Executive Issuances',
+        treaties: 'Treaties'
+      };
+      return labels[category] || category;
+    }
+
+    function handleStatusChange(docId, newStatus) {
+      updateDocument(docId, { status: newStatus });
+      showToast(`Document status updated to ${newStatus}`, 'success');
+      loadDocStats();
+    }
+
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.add('active');
+      document.getElementById('uploadForm').reset();
+      document.getElementById('selectedFile').style.display = 'none';
+    }
+
+    function closeUploadModal() {
+      document.getElementById('uploadModal').classList.remove('active');
+    }
+
+    function setupUploadArea() {
+      const uploadArea = document.getElementById('uploadArea');
+      const fileInput = document.getElementById('fileInput');
+      
+      uploadArea.addEventListener('click', () => fileInput.click());
+      
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+      });
+      
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+      });
+      
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleFileSelect({ target: { files } });
+        }
+      });
+    }
+
+    let selectedFile = null;
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        selectedFile = file;
+        const selectedFileDiv = document.getElementById('selectedFile');
+        selectedFileDiv.style.display = 'flex';
+        selectedFileDiv.innerHTML = `
+          <div class="flex items-center gap-3" style="padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24" style="color: var(--primary-color);">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <div style="flex: 1;">
+              <div class="font-medium">${file.name}</div>
+              <div class="text-xs text-gray-500">${formatFileSize(file.size)}</div>
+            </div>
+            <button type="button" class="btn btn-icon" onclick="removeSelectedFile()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function removeSelectedFile() {
+      selectedFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('selectedFile').style.display = 'none';
+    }
+
+    function handleUpload(event) {
+      event.preventDefault();
+      
+      const newDoc = {
+        id: document.getElementById('docId').value,
+        title: document.getElementById('docTitle').value,
+        category: document.getElementById('docCategory').value,
+        dateAdded: document.getElementById('docDate').value,
+        description: document.getElementById('docDescription').value,
+        status: 'draft',
+        size: selectedFile ? selectedFile.size : 0,
+        fileName: selectedFile ? selectedFile.name : null
+      };
+      
+      // Add to documents
+      const docs = getDocuments();
+      docs.push(newDoc);
+      localStorage.setItem('admin_documents', JSON.stringify(docs));
+      
+      showToast('Document uploaded successfully!', 'success');
+      closeUploadModal();
+      loadDocStats();
+      loadDocuments();
+    }
+
+    function viewDocument(docId) {
+      showToast('Opening document viewer...', 'info');
+      // In a real app, this would open a document viewer
+    }
+
+    function downloadDocument(docId) {
+      showToast('Downloading document...', 'info');
+      // In a real app, this would download the document
+    }
+
+    function deleteDocument(docId) {
+      if (confirm('Are you sure you want to delete this document?')) {
+        const docs = getDocuments().filter(d => d.id !== docId);
+        localStorage.setItem('admin_documents', JSON.stringify(docs));
+        showToast('Document deleted', 'success');
+        loadDocStats();
+        loadDocuments();
+      }
+    }
+  </script>
+
+  <style>
+    .upload-area {
+      border: 2px dashed var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: var(--primary-color);
+      background: rgba(245, 127, 23, 0.05);
+    }
+    
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+    }
+    
+    .doc-icon.laws { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+    .doc-icon.jurisprudence { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+    .doc-icon.executive { background: rgba(245, 127, 23, 0.1); color: #f57f17; }
+    .doc-icon.treaties { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    
+    .status-select {
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .status-select.published { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .status-select.draft { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    .status-select.archived { background: rgba(107, 114, 128, 0.1); color: #6b7280; }
+    
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    
+    .btn-icon:hover {
+      background: var(--border-color);
+    }
+    
+    .btn-icon.btn-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+  </style>
+</body>
+</html>

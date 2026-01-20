@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management - JusConsultus Admin</title>
+  <link rel="stylesheet" href="css/admin-styles.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div class="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+          </svg>
+        </div>
+        <span class="sidebar-title">JusConsultus</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="users.html" class="nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          Users
+        </a>
+        <a href="payments.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+          </svg>
+          Payments
+        </a>
+        <a href="legal-database.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Legal Database
+        </a>
+        <a href="site-content.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+          </svg>
+          Site Content
+        </a>
+        <a href="settings.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="handleAdminLogout()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+        <div class="header-right">
+          <button class="theme-toggle" onclick="toggleAdminTheme()">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+          <div class="admin-avatar">
+            <div class="avatar">A</div>
+            <div class="admin-info">
+              <div class="admin-name">Administrator</div>
+              <div class="admin-role">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <div class="space-y-6">
+          <!-- Page Header -->
+          <div>
+            <h1>User Management</h1>
+            <p class="text-gray-600 mt-1">Manage user accounts and subscriptions</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-4" id="userStatsGrid">
+            <!-- Stats will be populated by JavaScript -->
+          </div>
+
+          <!-- Filters -->
+          <div class="card">
+            <div class="flex gap-4" style="flex-wrap: wrap;">
+              <div class="input-icon-wrapper" style="flex: 1; min-width: 200px;">
+                <div class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                </div>
+                <input type="text" id="searchInput" class="input-field" placeholder="Search users..." oninput="filterUsers()">
+              </div>
+              <select id="planFilter" class="input-field" style="width: auto;" onchange="filterUsers()">
+                <option value="all">All Plans</option>
+                <option value="free">Free</option>
+                <option value="pro">Pro</option>
+              </select>
+              <select id="statusFilter" class="input-field" style="width: auto;" onchange="filterUsers()">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="card">
+            <div class="table-wrapper">
+              <table id="usersTable">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Profession</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Queries Used</th>
+                    <th>Joined Date</th>
+                    <th>Last Active</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script>
+    // Check authentication
+    checkAdminAuth();
+
+    let allUsers = [];
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserStats();
+      loadUsers();
+    });
+
+    function loadUserStats() {
+      const users = getUsers();
+      const activeCount = users.filter(u => u.status === 'active').length;
+      const proCount = users.filter(u => u.plan === 'pro').length;
+      const freeCount = users.filter(u => u.plan === 'free').length;
+
+      document.getElementById('userStatsGrid').innerHTML = `
+        <div class="card">
+          <p class="text-sm text-gray-600">Total Users</p>
+          <p class="text-3xl font-bold mt-2">${users.length}</p>
+        </div>
+        <div class="card">
+          <p class="text-sm text-gray-600">Active Users</p>
+          <p class="text-3xl font-bold mt-2" style="color: var(--green-600);">${activeCount}</p>
+        </div>
+        <div class="card">
+          <p class="text-sm text-gray-600">Pro Users</p>
+          <p class="text-3xl font-bold mt-2" style="color: var(--yellow-600);">${proCount}</p>
+        </div>
+        <div class="card">
+          <p class="text-sm text-gray-600">Free Users</p>
+          <p class="text-3xl font-bold mt-2" style="color: var(--gray-600);">${freeCount}</p>
+        </div>
+      `;
+    }
+
+    function loadUsers() {
+      allUsers = getUsers();
+      renderUsers(allUsers);
+    }
+
+    function filterUsers() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const plan = document.getElementById('planFilter').value;
+      const status = document.getElementById('statusFilter').value;
+
+      const filtered = allUsers.filter(user => {
+        const matchesSearch = user.name.toLowerCase().includes(search) || 
+                             user.email.toLowerCase().includes(search);
+        const matchesPlan = plan === 'all' || user.plan === plan;
+        const matchesStatus = status === 'all' || user.status === status;
+        return matchesSearch && matchesPlan && matchesStatus;
+      });
+
+      renderUsers(filtered);
+    }
+
+    function renderUsers(users) {
+      const tbody = document.querySelector('#usersTable tbody');
+      
+      tbody.innerHTML = users.map(user => `
+        <tr>
+          <td>
+            <div>
+              <div class="font-medium">${user.name}</div>
+              <div class="text-sm text-gray-500 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="12" height="12">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                ${user.email}
+              </div>
+            </div>
+          </td>
+          <td>${user.profession}</td>
+          <td>
+            <select class="badge ${user.plan === 'pro' ? 'badge-yellow' : 'badge-gray'}" 
+                    onchange="handlePlanChange('${user.id}', this.value)" 
+                    style="border: none; cursor: pointer;">
+              <option value="free" ${user.plan === 'free' ? 'selected' : ''}>FREE</option>
+              <option value="pro" ${user.plan === 'pro' ? 'selected' : ''}>PRO</option>
+            </select>
+          </td>
+          <td>
+            <select class="badge ${user.status === 'active' ? 'badge-green' : 'badge-red'}" 
+                    onchange="handleStatusChange('${user.id}', this.value)"
+                    style="border: none; cursor: pointer;">
+              <option value="active" ${user.status === 'active' ? 'selected' : ''}>ACTIVE</option>
+              <option value="inactive" ${user.status === 'inactive' ? 'selected' : ''}>INACTIVE</option>
+            </select>
+          </td>
+          <td>
+            <div class="space-y-1">
+              <div class="text-sm">${user.queriesUsed} / ${user.queriesLimit}</div>
+              <div class="progress-bar" style="width: 100px;">
+                <div class="progress-fill" style="width: ${(user.queriesUsed / user.queriesLimit) * 100}%;"></div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="12" height="12">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              ${formatDate(user.joinedDate)}
+            </div>
+          </td>
+          <td>
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="12" height="12">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              ${formatDate(user.lastActive)}
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="viewUser('${user.id}')">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handlePlanChange(userId, newPlan) {
+      const queriesLimit = newPlan === 'pro' ? 999 : 35;
+      updateUser(userId, { plan: newPlan, queriesLimit });
+      showToast(`User plan updated to ${newPlan.toUpperCase()}`, 'success');
+      loadUserStats();
+      loadUsers();
+    }
+
+    function handleStatusChange(userId, newStatus) {
+      updateUser(userId, { status: newStatus });
+      showToast(`User status updated to ${newStatus}`, 'success');
+      loadUserStats();
+      loadUsers();
+    }
+
+    function viewUser(userId) {
+      const user = allUsers.find(u => u.id === userId);
+      if (user) {
+        alert(`User Details:\n\nName: ${user.name}\nEmail: ${user.email}\nProfession: ${user.profession}\nPlan: ${user.plan}\nStatus: ${user.status}\nQueries: ${user.queriesUsed}/${user.queriesLimit}`);
+      }
+    }
+  </script>
+</body>
+</html>
